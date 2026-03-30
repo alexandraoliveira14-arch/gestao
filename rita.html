@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Rita – 29/03</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:'Nunito',sans-serif; background:#f0f2f5; padding:16px; }
+  .card { background:#fff; border-radius:20px; padding:20px; max-width:480px; margin:0 auto; box-shadow:0 2px 16px rgba(0,0,0,.10); }
+  .header { text-align:center; margin-bottom:18px; }
+  .header h1 { font-size:21px; font-weight:900; color:#1a1a2e; }
+  .header p { font-size:13px; color:#888; margin-top:4px; }
+  .progresso-bar { background:#f0f0f0; border-radius:20px; height:10px; margin:12px 0 4px; overflow:hidden; }
+  .progresso-fill { background:linear-gradient(90deg,#27AE60,#2ECC71); height:100%; border-radius:20px; transition:width .4s; }
+  .progresso-label { font-size:12px; color:#888; font-weight:700; text-align:right; margin-bottom:16px; }
+  .pousada-title { font-size:12px; font-weight:900; color:#555; text-transform:uppercase; letter-spacing:1px; margin:18px 0 8px; }
+  .quarto-item { border:2px solid #eee; border-radius:14px; margin-bottom:10px; overflow:hidden; transition:border-color .2s,background .2s; }
+  .quarto-item.limpo { border-color:#27AE60; background:#f0fff4; }
+  .quarto-item.com-man { border-color:#E74C3C; }
+  .quarto-top { display:flex; align-items:center; justify-content:space-between; padding:12px 14px 8px; gap:8px; }
+  .quarto-info { flex:1; min-width:0; }
+  .quarto-nome { font-size:14px; font-weight:800; color:#1a1a2e; }
+  .quarto-item.limpo .quarto-nome { color:#27AE60; }
+  .quarto-sub { font-size:11px; color:#999; margin-top:2px; }
+  .chip { font-size:10px; font-weight:800; padding:3px 8px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+  .chip-prioridade { background:#FF6B35; color:#fff; }
+  .chip-checkout { background:#FFB347; color:#fff; }
+  .chip-limpeza { background:#E67E22; color:#fff; }
+  .chip-revisar { background:#27AE60; color:#fff; }
+  .quarto-acoes { display:flex; border-top:1px solid #f0f0f0; }
+  .btn-limpo, .btn-man-toggle {
+    flex:1; border:none; background:none; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-weight:800;
+    min-height:52px; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    user-select:none; -webkit-user-select:none;
+  }
+  .btn-limpo { color:#27AE60; border-right:1px solid #f0f0f0; }
+  .btn-limpo.ativo { background:#27AE60; color:#fff; }
+  .btn-man-toggle { color:#E74C3C; font-size:12px; }
+  .man-form { display:none; padding:10px 14px 14px; background:#fff5f5; border-top:1px solid #fce8e8; }
+  .man-form.aberta { display:block; }
+  .man-form textarea {
+    width:100%; border:1.5px solid #E74C3C; border-radius:10px;
+    padding:8px 10px; font-family:'Nunito',sans-serif; font-size:13px;
+    color:#333; resize:none; outline:none;
+  }
+  .btn-reportar {
+    margin-top:8px; background:#E74C3C; color:#fff; border:none;
+    border-radius:10px; padding:12px 16px; font-family:'Nunito',sans-serif;
+    font-size:13px; font-weight:800; cursor:pointer; width:100%; min-height:48px;
+  }
+  .badge-man { background:#E74C3C; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:20px; }
+  .btn-enviar {
+    display:block; width:100%; padding:16px; background:#1a1a2e; color:#fff;
+    border:none; border-radius:14px; font-family:'Nunito',sans-serif;
+    font-size:16px; font-weight:900; cursor:pointer; margin-top:20px; min-height:56px;
+  }
+  .btn-enviar.salvo { background:#27AE60; }
+  .resultado { background:#f0fff4; border:2px solid #27AE60; border-radius:14px; padding:16px; margin-top:16px; display:none; }
+  .resultado.visivel { display:block; }
+  .resultado h3 { font-size:14px; font-weight:900; color:#27AE60; margin-bottom:10px; }
+  .resultado pre { font-family:'Nunito',sans-serif; font-size:13px; color:#333; white-space:pre-wrap; line-height:1.6; }
+  .btn-copiar { display:block; width:100%; padding:12px; background:#27AE60; color:#fff; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-size:14px; font-weight:800; cursor:pointer; margin-top:12px; min-height:48px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h1>🧹 Boa tarde, Rita!</h1>
+    <p>Confirme os quartos limpos — 29/03/2026</p>
+  </div>
+  <div class="progresso-bar"><div class="progresso-fill" id="prog" style="width:0%"></div></div>
+  <div class="progresso-label" id="prog-label">0 de 19 confirmados</div>
+
+<div class="pousada-title">🏠 Fracalanza</div>
+  <div class="quarto-item" id="q-fr01">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">FR01 – Família Joan</div>
+        <div class="quarto-sub">Checkout hoje</div>
+      </div>
+      <span class="chip chip-checkout">🧹 Checkout</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-fr01" onclick="toggleLimpo('fr01')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('fr01')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-fr01">
+      <textarea id="text-fr01" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('fr01','FR01 – Família Joan (Fracalanza)')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-fr03">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">FR03 – Família Michelangelo</div>
+        <div class="quarto-sub">Checkout hoje</div>
+      </div>
+      <span class="chip chip-checkout">🧹 Checkout</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-fr03" onclick="toggleLimpo('fr03')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('fr03')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-fr03">
+      <textarea id="text-fr03" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('fr03','FR03 – Michelangelo (Fracalanza)')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-fr06">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">FR06 – Salvador Dali</div>
+        <div class="quarto-sub">Checkout hoje</div>
+      </div>
+      <span class="chip chip-checkout">🧹 Checkout</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-fr06" onclick="toggleLimpo('fr06')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('fr06')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-fr06">
+      <textarea id="text-fr06" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('fr06','FR06 – Salvador Dali (Fracalanza)')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-fr04">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">FR04 – Leonid Afremov</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-fr04" onclick="toggleLimpo('fr04')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('fr04')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-fr04">
+      <textarea id="text-fr04" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('fr04','FR04 – Leonid Afremov (Fracalanza)')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-fr05">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">FR05 – Leonardo da Vinci</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-fr05" onclick="toggleLimpo('fr05')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('fr05')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-fr05">
+      <textarea id="text-fr05" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('fr05','FR05 – Leonardo da Vinci (Fracalanza)')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-fr08">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">FR08 – Picasso</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-fr08" onclick="toggleLimpo('fr08')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('fr08')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-fr08">
+      <textarea id="text-fr08" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('fr08','FR08 – Picasso (Fracalanza)')">Reportar 🔧</button>
+    </div>
+  </div>
+<div class="pousada-title">⛪ Catedral</div>
+  <div class="quarto-item" id="q-ca07">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">CA07 – Cabana</div>
+        <div class="quarto-sub">Checkout hoje</div>
+      </div>
+      <span class="chip chip-checkout">🧹 Checkout</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-ca07" onclick="toggleLimpo('ca07')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('ca07')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-ca07">
+      <textarea id="text-ca07" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('ca07','CA07 – Cabana (Catedral)')">Reportar 🔧</button>
+    </div>
+  </div>
+<div class="pousada-title">🏡 Memória</div>
+  <div class="quarto-item" id="q-m02">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 02</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m02" onclick="toggleLimpo('m02')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m02')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m02">
+      <textarea id="text-m02" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m02','Memória Suíte 02')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m03">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 03</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m03" onclick="toggleLimpo('m03')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m03')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m03">
+      <textarea id="text-m03" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m03','Memória Suíte 03')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m04">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 04</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m04" onclick="toggleLimpo('m04')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m04')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m04">
+      <textarea id="text-m04" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m04','Memória Suíte 04')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m05">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 05</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m05" onclick="toggleLimpo('m05')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m05')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m05">
+      <textarea id="text-m05" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m05','Memória Suíte 05')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m06">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 06</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m06" onclick="toggleLimpo('m06')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m06')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m06">
+      <textarea id="text-m06" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m06','Memória Suíte 06')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m07">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 07</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m07" onclick="toggleLimpo('m07')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m07')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m07">
+      <textarea id="text-m07" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m07','Memória Suíte 07')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m08">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 08</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m08" onclick="toggleLimpo('m08')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m08')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m08">
+      <textarea id="text-m08" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m08','Memória Suíte 08')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m09">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 09</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m09" onclick="toggleLimpo('m09')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m09')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m09">
+      <textarea id="text-m09" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m09','Memória Suíte 09')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-m10">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">Suíte 10</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-m10" onclick="toggleLimpo('m10')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('m10')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-m10">
+      <textarea id="text-m10" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('m10','Memória Suíte 10')">Reportar 🔧</button>
+    </div>
+  </div>
+  <div class="quarto-item" id="q-mh1">
+    <div class="quarto-top">
+      <div class="quarto-info">
+        <div class="quarto-nome">HIST1</div>
+        <div class="quarto-sub">Vazio sujo</div>
+      </div>
+      <span class="chip chip-limpeza">🧽 Limpar</span>
+    </div>
+    <div class="quarto-acoes">
+      <button class="btn-limpo" id="btn-mh1" onclick="toggleLimpo('mh1')">✅ Limpo</button>
+      <button class="btn-man-toggle" onclick="toggleMan('mh1')">🔧 Manutenção</button>
+    </div>
+    <div class="man-form" id="man-mh1">
+      <textarea id="text-mh1" rows="2" placeholder="Descreva o problema..."></textarea>
+      <button class="btn-reportar" onclick="reportar('mh1','Memória HIST1')">Reportar 🔧</button>
+    </div>
+  </div>
+
+  <button class="btn-enviar" id="btn-enviar" onclick="finalizar()">📤 Gerar confirmação</button>
+
+  <div class="resultado" id="resultado">
+    <h3>✅ Copie e mande para a Alexandra!</h3>
+    <pre id="texto-resultado"></pre>
+    <button class="btn-copiar" onclick="copiar()">📋 Copiar mensagem</button>
+  </div>
+</div>
+
+<script>
+const quartos = ['fr01','fr03','fr06','fr04','fr05','fr08','ca07','m02','m03','m04','m05','m06','m07','m08','m09','m10','mh1'];
+const nomes = {'fr01':'FR01 – Família Joan (Fracalanza)','fr03':'FR03 – Michelangelo (Fracalanza)','fr06':'FR06 – Salvador Dali (Fracalanza)','fr04':'FR04 – Leonid Afremov (Fracalanza)','fr05':'FR05 – Leonardo da Vinci (Fracalanza)','fr08':'FR08 – Picasso (Fracalanza)','ca07':'CA07 – Cabana (Catedral)','m02':'Memória Suíte 02','m03':'Memória Suíte 03','m04':'Memória Suíte 04','m05':'Memória Suíte 05','m06':'Memória Suíte 06','m07':'Memória Suíte 07','m08':'Memória Suíte 08','m09':'Memória Suíte 09','m10':'Memória Suíte 10','mh1':'Memória HIST1'};
+const limpos = new Set();
+const mans = {};
+
+function toggleLimpo(id) {
+  const btn = document.getElementById('btn-'+id);
+  const item = document.getElementById('q-'+id);
+  if (limpos.has(id)) {
+    limpos.delete(id);
+    btn.classList.remove('ativo');
+    btn.innerHTML = '✅ Limpo';
+    item.classList.remove('limpo');
+  } else {
+    limpos.add(id);
+    btn.classList.add('ativo');
+    btn.innerHTML = '✔ Confirmado';
+    item.classList.add('limpo');
+  }
+  atualizar();
+}
+
+function toggleMan(id) {
+  document.getElementById('man-'+id).classList.toggle('aberta');
+}
+
+function reportar(id, nome) {
+  const txt = document.getElementById('text-'+id).value.trim();
+  if (!txt) { alert('Descreva o problema antes de reportar.'); return; }
+  mans[id] = { nome, descricao: txt };
+  const item = document.getElementById('q-'+id);
+  item.classList.add('com-man');
+  item.querySelector('.btn-man-toggle').innerHTML = '🔧 <span class="badge-man">!</span>';
+  document.getElementById('man-'+id).classList.remove('aberta');
+}
+
+function atualizar() {
+  const pct = Math.round(limpos.size / quartos.length * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = limpos.size + ' de ' + quartos.length + ' confirmados';
+}
+
+function finalizar() {
+  const hora = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+  const limposList = quartos.filter(id => limpos.has(id)).map(id => '• ' + nomes[id] + ' ✅');
+  const pendList = quartos.filter(id => !limpos.has(id)).map(id => '• ' + nomes[id]);
+  const manList = Object.values(mans).map(m => '• ' + m.nome + ': "' + m.descricao + '"');
+
+  let msg = 'Boa tarde Alexandra! 🌅\n';
+  msg += '✅ Confirmação Rita — 29/03 às ' + hora + '\n\n';
+  if (limposList.length) msg += '🧹 *Limpos (' + limposList.length + '):*\n' + limposList.join('\n') + '\n\n';
+  if (pendList.length) msg += '⏳ *Pendentes (' + pendList.length + '):*\n' + pendList.join('\n') + '\n\n';
+  if (manList.length) msg += '🔧 *Manutenções:*\n' + manList.join('\n') + '\n\n';
+  msg += 'Total: ' + quartos.length + ' quartos';
+
+  document.getElementById('texto-resultado').textContent = msg;
+  document.getElementById('resultado').classList.add('visivel');
+  document.getElementById('resultado').scrollIntoView({behavior:'smooth'});
+
+  // Tenta salvar no storage se disponível (Claude.ai)
+  try {
+    const estado = {
+      responsavel: 'Rita', data: '29/03/2026', hora,
+      limpos: [...limpos],
+      pendentes: quartos.filter(id => !limpos.has(id)),
+      manutencoes: mans, nomes, total: quartos.length
+    };
+    window.storage.set('confirmacao_rita_29mar', JSON.stringify(estado));
+  } catch(e) {}
+}
+
+function copiar() {
+  const txt = document.getElementById('texto-resultado').textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => {
+      const btn = document.querySelector('.btn-copiar');
+      btn.textContent = '✅ Copiado!';
+      setTimeout(() => btn.textContent = '📋 Copiar mensagem', 2500);
+    });
+  } else {
+    // Fallback para celulares mais antigos
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = document.querySelector('.btn-copiar');
+    btn.textContent = '✅ Copiado!';
+    setTimeout(() => btn.textContent = '📋 Copiar mensagem', 2500);
+  }
+}
+</script>
+</body>
+</html>
